@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120b0e">
+<title>ROCK NIGHT | PROG CAFE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;800&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120b0e;--bg2:#1a1115;--card:#1f1519;--ink:#efe6d8;--mut:#a89a90;--gold:#c8a45a;--gold2:#ecd7a0;--wine:#8e2237;--ok:#9bd9b0;--bad:#ff9a9a;--line:rgba(200,164,90,.26);--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;background:radial-gradient(800px 460px at 50% -8%,rgba(142,34,55,.38),transparent 65%),var(--bg);padding-bottom:env(safe-area-inset-bottom)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.wrap{position:relative;width:min(100% - 28px,560px);margin:auto;padding:22px 0 40px}
+.wrap.wide{width:min(100% - 28px,860px);padding-bottom:110px}
+.mark{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:19px;letter-spacing:.32em;color:var(--gold2)}
+.mark:before,.mark:after{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+h1,h2,h3{margin:0;font-weight:800}
+.hello{text-align:center;padding:6px 6px 22px}
+.hello h1{font-size:clamp(25px,6.4vw,34px);line-height:1.6}
+.hello p{margin:12px auto 0;max-width:34ch;color:var(--mut);font-size:14px}
+.rock{display:block;margin:0 auto 10px;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(46px,14vw,78px);line-height:1;letter-spacing:.06em;color:var(--gold2);direction:ltr;text-shadow:0 0 40px rgba(200,164,90,.25)}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:14px}
+.card h2{font-size:18px}.sub{margin:4px 0 14px;color:var(--mut);font-size:13px}
+label{display:block;margin:16px 0 6px;font-size:13px;color:#d9cdbd;font-weight:600}
+input,select,textarea{display:block;width:100%;min-height:50px;padding:12px 14px;background:#0f080b;border:1px solid rgba(200,164,90,.22);border-radius:10px;outline:none;font-size:15px}
+textarea{min-height:120px;resize:vertical}input[type=date]{color-scheme:dark}
+input:focus-visible,textarea:focus-visible,select:focus-visible{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,164,90,.18)}
+.btn{display:block;width:100%;min-height:52px;margin-top:16px;padding:12px 18px;border:0;border-radius:12px;font-weight:800;font-size:15px;color:#1a1208;background:linear-gradient(120deg,#b8923f,#ecd7a0 55%,#c8a45a);transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,.chip:focus-visible,.dr:focus-visible,.nav button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.danger{background:transparent;color:var(--bad);border:1px solid rgba(255,154,154,.35)}
+.btn.sm{min-height:40px;margin-top:0;padding:6px 12px;font-size:13px}
+.link{display:block;margin:12px auto 0;background:none;border:0;color:var(--mut);font-size:13px;text-decoration:underline}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:42px;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:13px;color:var(--mut)}
+.chip.on{background:var(--gold);color:#1a1208;border-color:var(--gold);font-weight:800}
+.drinks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dr{position:relative;min-height:64px;padding:10px 12px;text-align:right;border:1px solid rgba(200,164,90,.2);border-radius:12px;background:#150d11;font-size:14px;font-weight:500;transition:border-color .15s,background .15s}
+.dr.on{border-color:var(--gold);background:rgba(200,164,90,.13);font-weight:800}
+.dr.on:after{content:"✓";position:absolute;left:10px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#1a1208;font-size:12px;line-height:20px;text-align:center}
+.dock{position:fixed;inset:auto 0 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(18,11,14,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px);z-index:5}
+.dock>div{width:min(100%,560px);margin:auto}.pick{font-size:13px;color:var(--mut);text-align:center}.pick b{color:var(--gold2)}
+.dock .btn{margin-top:8px}.spacer{height:130px}
+.notice{margin-top:14px;padding:12px 14px;border:1px solid rgba(255,154,154,.35);border-radius:10px;background:rgba(255,154,154,.07);font-size:13px;color:var(--bad)}.notice.ok{border-color:rgba(155,217,176,.4);background:rgba(155,217,176,.08);color:var(--ok)}
+.ticket{position:relative;margin-top:6px;border:1px solid var(--gold);border-radius:18px;background:linear-gradient(170deg,#241820,#150d11);text-align:center;animation:rev .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes rev{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.t-head{padding:24px 18px 16px}.t-head .rock{font-size:46px}.t-brand{color:var(--mut);font-size:12px;letter-spacing:.2em;direction:ltr}
+.t-name{margin-top:14px;font-size:24px;font-weight:800;color:var(--gold2)}.t-vip{font-size:13px;color:var(--mut)}
+.perf{position:relative;margin:6px 0;border-top:2px dashed rgba(200,164,90,.4)}
+.perf:before,.perf:after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--gold)}
+.perf:before{right:-13px;clip-path:inset(0 12px 0 0)}.perf:after{left:-13px;clip-path:inset(0 0 0 12px)}
+.t-body{padding:14px 18px 22px}
+.qr{display:block;width:210px;max-width:70%;height:auto;margin:6px auto 14px;padding:10px;background:#fff;border-radius:10px}
+.t-no{direction:ltr;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;letter-spacing:.12em;color:var(--gold2)}
+.t-drink{margin-top:4px;font-size:14px}.t-drink b{color:var(--gold2)}
+.token{direction:ltr;margin:14px 0 4px;padding:10px;border:1px dashed var(--line);border-radius:8px;font:600 12px monospace;word-break:break-all;color:#d9cdbd;user-select:all}
+.hint{margin:14px 0 0;color:var(--mut);font-size:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav{position:fixed;inset:auto 0 0 0;display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(18,11,14,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px);z-index:5}
+.nav button{flex:1;max-width:150px;min-height:48px;background:none;border:0;border-radius:10px;color:var(--mut);font-size:13px}.nav button.on{color:#1a1208;background:var(--gold);font-weight:800}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.top h1{font-size:20px}
+.big{display:flex;align-items:baseline;gap:8px}.big b{font-size:44px;line-height:1.1;color:var(--gold2);font-family:'Cormorant Garamond',Vazirmatn,serif}.big span{color:var(--mut);font-size:14px}
+.bar{height:6px;border-radius:9px;background:#0f080b;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--wine),var(--gold))}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.stat{padding:12px 6px;text-align:center;border:1px solid var(--line);border-radius:12px}.stat b{display:block;font-size:22px;color:var(--gold2)}.stat span{font-size:11px;color:var(--mut)}
+.dline{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px}.dline span:first-child{flex:0 0 38%}.dline .bar{flex:1;margin:0}.dline em{font-style:normal;width:26px;text-align:left;color:var(--gold2);font-weight:800}
+.item{padding:14px 0;border-bottom:1px solid rgba(200,164,90,.14)}.item:last-child{border:0}
+.item .n{font-weight:800}.item .m{color:var(--mut);font-size:12px;margin-top:2px}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:11px;border:1px solid var(--line);color:var(--mut)}.tag.g{color:var(--ok);border-color:rgba(155,217,176,.4)}.tag.y{color:var(--gold2);border-color:var(--gold)}
+.acts{display:flex;gap:8px;margin-top:10px}.acts .btn{flex:1}
+.url{display:block;direction:ltr;text-align:left;margin:6px 0;color:var(--gold2);font-size:11px;overflow-wrap:anywhere}
+.empty{padding:22px;text-align:center;color:var(--mut);font-size:13px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);max-width:88%;padding:11px 18px;border-radius:99px;background:var(--gold);color:#1a1208;font-size:13px;font-weight:800;z-index:20;transition:opacity .4s}.toast.bad{background:#ffb4b4}.toast.out{opacity:0}
+@media(max-width:380px){.stats{grid-template-columns:1fr 1fr}.drinks{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#000}body:before,.dock,.nav,.btn,.link,.mark{display:none!important}.ticket{border-color:#000;background:#fff}.rock,.t-name,.t-no{color:#000;text-shadow:none}}
+</style>
+</head>
+<body>
+<main class="wrap" id="root"><div class="mark">PROG CAFE</div><div id="app"><div class="empty">در حال آماده‌سازی...</div></div></main>
+<script>
+// آدرس وب‌اپ Apps Script (همان آدرس /exec) — فقط اگر Deployment جدید ساختید این خط را عوض کنید
+const API='https://script.google.com/macros/s/AKfycbzJyTZaxpGPonVtIZrW3TeJ3tW0VeUduIXUNrz3ft1KWRvxaYZmRiExIlP676PE108-3w/exec';
+const BASE=location.origin+location.pathname,_q=new URLSearchParams(location.search);
+const MODE=_q.get('mode')==='admin'?'admin':_q.get('mode')==='scan'?'scan':'guest';
+const TOKEN=(_q.get('t')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,100);
+const DRINKS={"قهوه": ["اسپرسو", "امریکانو", "لاته", "کاپوچینو", "آفوگاتو", "موکا", "ماکیاتو", "کورداتو"], "نوشیدنی گرم": ["هات چاکلت", "پینک چاکلت", "وایت چاکلت", "کرک", "ماسلا", "شیر عسل", "ماچالاته"], "شیک و اسموتی": ["شیک وانیل", "شیک شکلات", "شیک توت فرنگی", "شیک بیسکوییت مادر", "شیک پروتئین", "اسموتی انبه", "اسموتی ترش", "اسموتی هندوانه"], "چای و دمنوش": ["چای سیاه", "چای ترش", "دمنوش گلنار", "دمنوش بهارنارنج", "دمنوش زنجبیل"], "سرد و اختصاصی": ["موهیتو", "رد موهیتو", "بلو پراگ", "رد پراگ", "گرین پراگ"]};
+const app=document.getElementById('app'),root=document.getElementById('root'),$=s=>document.querySelector(s);
+let ADMIN='',D=null,TAB='home',FILTER='all',QUERY='',GEN=[],qrScanner=null,G={name:'',birth:'',drink:'',cat:''};
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+async function call(fn,...args){
+  let r,j;
+  try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})});j=await r.json();}
+  catch(e){const x=new Error('اتصال به سرور برقرار نشد. اینترنت را بررسی کنید و دوباره تلاش کنید.');x.net=true;throw x;}
+  if(!j.ok)throw new Error(j.error||'خطای نامشخص');
+  return j.data;
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function errText(e){return(e&&e.message)?String(e.message).replace(/^Error:\s*/,''):String(e||'خطای نامشخص');}
+function notice(t,good){return `<div class="notice ${good?'ok':''}">${esc(t)}</div>`;}
+function toast(m,bad){const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),2400);setTimeout(()=>t.remove(),2900);}
+async function copyText(u,m){try{await navigator.clipboard.writeText(u);toast(m);}catch(e){prompt('کپی کنید:',u);}}
+function fmtLeft(s){s=Math.max(0,+s||0);return fa(Math.floor(s/60))+' دقیقه و '+fa(s%60)+' ثانیه';}
+function statusTag(s){return s==='REGISTERED'?'<span class="tag g">ثبت‌نام‌شده</span>':s==='CHECKED_IN'?'<span class="tag y">واردشده</span>':s==='ISSUED'?'<span class="tag">در انتظار ثبت‌نام</span>':'<span class="tag">باطل‌شده</span>';}
+
+/* ───── مهمان ───── */
+async function renderGuest(){
+  app.innerHTML='<div class="hello"><span class="rock">ROCK NIGHT</span><p>در حال آماده‌سازی دعوت‌نامه شما...</p></div>';
+  let label='';
+  for(let i=0;i<2;i++){
+    try{
+      const o=await call('markTicketOpened',TOKEN);
+      if(o&&o.ok){label=o.label||'';break;}
+      if(o&&o.state==='registered'){await showExisting();return;}
+      app.innerHTML='<div class="hello"><span class="rock">ROCK NIGHT</span></div>'+notice((o&&o.message)||'لینک دعوت معتبر نیست.');return;
+    }catch(e){}
+  }
+  G.name=label;
+  app.innerHTML=`<div class="hello"><span class="rock">ROCK NIGHT</span><h1>${label?esc(label)+' عزیز،':'مهمان گرامی،'}<br>این شب به حضور شما نیاز دارد</h1><p>دعوت اختصاصی شما به شب موسیقی راک و متال در PROG CAFE. با دو قدم کوتاه، بلیت شخصی شما صادر می‌شود.</p></div><div id="stage"></div>`;
+  stepInfo();
+}
+function stepInfo(){
+  $('#stage').innerHTML=`<div class="card"><h2>اطلاعات شما</h2><p class="sub">برای صدور بلیتی که فقط به نام شماست.</p>
+  <label for="name">نام و نام خانوادگی</label><input id="name" autocomplete="name" maxlength="100" value="${esc(G.name)}" placeholder="مثلاً: سارا محمدی">
+  <label for="birth">تاریخ تولد</label><input id="birth" type="date" value="${esc(G.birth)}">
+  <button class="btn" onclick="toDrink()">ادامه و انتخاب نوشیدنی</button><div id="result"></div></div>`;
+}
+function toDrink(){
+  const n=$('#name').value.trim(),b=$('#birth').value;
+  if(!n||!b){$('#result').innerHTML=notice('نام و تاریخ تولد را وارد کنید.');return;}
+  G.name=n;G.birth=b;stepDrink();window.scrollTo({top:0,behavior:'smooth'});
+}
+function stepDrink(){
+  const cats=Object.keys(DRINKS);if(!G.cat)G.cat=cats[0];
+  $('#stage').innerHTML=`<div class="card"><h2>نوشیدنی خوش‌آمدگویی</h2><p class="sub">یک نوشیدنی انتخاب کنید؛ هنگام ورود برای شما آماده است.</p>
+  <div class="chips" id="chips"></div><div class="drinks" id="dgrid"></div><div id="result"></div></div><div class="spacer"></div>
+  <div class="dock"><div><div class="pick" id="pick"></div><button class="btn" id="go" onclick="submitGuest()">صدور بلیت من</button><button class="link" onclick="stepInfo()">بازگشت به اطلاعات</button></div></div>`;
+  paintDrinks();
+}
+function paintDrinks(){
+  $('#chips').innerHTML=Object.keys(DRINKS).map(c=>`<button class="chip ${c===G.cat?'on':''}" onclick="pickCat(this.dataset.c)" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('#dgrid').innerHTML=DRINKS[G.cat].map(d=>`<button class="dr ${d===G.drink?'on':''}" onclick="pickDrink(this.dataset.d)" data-d="${esc(d)}">${esc(d)}</button>`).join('');
+  $('#pick').innerHTML=G.drink?`انتخاب شما: <b>${esc(G.drink)}</b>`:'هنوز نوشیدنی انتخاب نشده';
+  $('#go').disabled=!G.drink;
+}
+function pickCat(c){G.cat=c;paintDrinks();}
+function pickDrink(d){G.drink=d;paintDrinks();}
+async function submitGuest(){
+  const btn=$('#go'),res=$('#result');btn.disabled=true;btn.textContent='در حال صدور بلیت...';
+  try{renderTicket(await call('registerGuest',TOKEN,G.name,G.birth,G.drink));window.scrollTo({top:0});}
+  catch(e){if(e.net||/قبلاً ثبت‌نام/.test(errText(e))){try{const t=await call('getGuestTicket',TOKEN);if(t&&!t.error&&!t.pending){renderTicket(t);return;}}catch(_){}}res.innerHTML=notice(errText(e));btn.disabled=false;btn.textContent='صدور بلیت من';}
+}
+function renderTicket(r){
+  const qu=BASE+'?mode=scan&t='+encodeURIComponent(r.token);
+  app.innerHTML=`<div class="ticket"><div class="t-head"><span class="rock">ROCK NIGHT</span><div class="t-brand">PROG CAFE</div><div class="t-name">${esc(r.guestName)}</div><div class="t-vip">مهمان ویژه شب راک</div></div><div class="perf"></div>
+  <div class="t-body"><img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(qu)}" data-u="${esc(qu)}" onerror="qrFallback(this)" alt="QR بلیت">
+  <div class="t-no">${esc(r.ticketNo)}</div><div class="t-drink">نوشیدنی شما: <b>${esc(r.drink)}</b></div>
+  <div class="token">${esc(r.token)}</div><p class="hint">هنگام ورود، QR یا کد بالا را به مسئول پذیرش نشان دهید. از این صفحه اسکرین‌شات بگیرید تا همیشه همراه شما باشد. هر بلیت فقط یک‌بار قابل استفاده است.</p></div></div>
+  <div class="row2"><button class="btn ghost" onclick="copyText('${esc(r.token)}','کد ورود کپی شد')">کپی کد ورود</button><button class="btn ghost" onclick="window.print()">چاپ بلیت</button></div>
+  <p class="hint" style="text-align:center">منتظر دیدار شما در PROG CAFE هستیم.</p>`;
+}
+function qrFallback(i){i.onerror=null;i.src='https://quickchart.io/qr?size=320&margin=2&text='+encodeURIComponent(i.getAttribute('data-u')||'');}
+async function showExisting(){
+  try{const r=await call('getGuestTicket',TOKEN);if(r&&!r.error&&!r.pending){renderTicket(r);return;}app.innerHTML=notice((r&&r.error)||'این بلیت قبلاً ثبت‌نام شده است.');}
+  catch(e){app.innerHTML=notice(errText(e));}
+}
+
+/* ───── ورود مدیریت ───── */
+function renderAdminLogin(){app.innerHTML=`<div class="hello"><span class="rock">ROCK NIGHT</span><p>پنل مدیریت PROG CAFE</p></div><div class="card"><h2>ورود مدیر</h2><p class="sub">رمز مدیریت را وارد کنید.</p><input id="pin" type="password" autocomplete="current-password" placeholder="رمز عبور" onkeydown="if(event.key==='Enter')loadAdmin()"><button class="btn" onclick="loadAdmin()">ورود به پنل</button><div id="result"></div></div>`;}
+async function loadAdmin(){const pin=$('#pin').value;if(!pin){$('#result').innerHTML=notice('رمز مدیریت را وارد کنید.');return;}try{D=await call('adminData',pin);ADMIN=pin;root.classList.add('wide');shell();}catch(e){$('#result').innerHTML=notice(errText(e));}}
+async function reload(render){try{D=await call('adminData',ADMIN);if(render)tabView();}catch(e){toast(errText(e),1);}}
+function shell(){
+  const T=[['home','نمای کلی'],['links','لینک‌ها'],['door','ورود'],['guests','مهمانان']];
+  app.innerHTML=`<div class="top"><h1>مدیریت ROCK NIGHT</h1><button class="btn ghost sm" onclick="logout()">خروج</button></div><div id="tab"></div>
+  <nav class="nav">${T.map(t=>`<button data-t="${t[0]}" class="${t[0]===TAB?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}</nav>`;
+  tabView();
+}
+async function go(t){await stopScanner();TAB=t;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t!=='links'&&t!=='guests')await reload(false);tabView();window.scrollTo({top:0});}
+function tabView(){const el=$('#tab');if(!el)return;el.innerHTML=({home:vHome,links:vLinks,door:vDoor,guests:vGuests})[TAB]();if(TAB==='guests')listGuests();if(TAB==='links')genLinks();}
+function vHome(){
+  const d=D,pct=Math.min(100,d.total/d.capacity*100),max=Math.max(1,...Object.values(d.counts));
+  const rows=Object.entries(d.counts).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
+  return `<div class="card"><div class="big"><b>${fa(d.remaining)}</b><span>جای خالی از ${fa(d.capacity)} نفر</span></div><div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="stats"><div class="stat"><b>${fa(d.registered)}</b><span>ثبت‌نام‌شده</span></div><div class="stat"><b>${fa(d.issued)}</b><span>در انتظار</span></div><div class="stat"><b>${fa(d.checkedIn)}</b><span>واردشده</span></div><div class="stat"><b>${fa(d.expired)}</b><span>منقضی‌شده</span></div></div></div>
+  <div class="card"><h2>نوشیدنی‌ها برای آماده‌سازی</h2><p class="sub">بر اساس مهمانانی که ثبت‌نام کرده‌اند.</p>${rows.map(([n,c])=>`<div class="dline"><span>${esc(n)}</span><div class="bar"><i style="width:${c/max*100}%"></i></div><em>${fa(c)}</em></div>`).join('')||'<div class="empty">هنوز نوشیدنی‌ای انتخاب نشده است.</div>'}</div>
+  <button class="btn ghost" onclick="downloadCsv()">دریافت فایل Excel مهمانان</button>`;
+}
+function vLinks(){
+  const p=D.guests.filter(g=>g.status==='ISSUED');
+  return `<div class="card"><h2>صدور لینک دعوت</h2><p class="sub">نام هر مهمان را در یک خط بنویسید. لینک تا ${fa(D.ttlMinutes)} دقیقه فرصت باز شدن دارد و پس از باز شدن، مهمان ${fa(D.graceMinutes)} دقیقه برای تکمیل فرم وقت دارد.</p>
+  <textarea id="names" placeholder="علی رضایی&#10;سارا محمدی"></textarea><button class="btn" onclick="makeTickets()">ساخت لینک‌های دعوت</button><div id="gen"></div></div>
+  <div class="card"><h2>در انتظار ثبت‌نام</h2><p class="sub">لینک‌هایی که هنوز ثبت‌نام نشده‌اند.</p>${p.map(g=>`<div class="item"><div class="n">${esc(g.guestLabel||'بدون نام')} <span class="tag">${esc(g.ticketNo)}</span></div><div class="m">${g.openedAt?'باز شده؛ مهلت تکمیل':'مهلت باز کردن'}: ${fmtLeft(g.secondsLeft)}</div><div class="acts"><button class="btn ghost sm" onclick="copyText(linkFor('${esc(g.token)}'),'لینک کپی شد')">کپی لینک</button><button class="btn danger sm" onclick="removeGuest('${esc(g.token)}')">ابطال</button></div></div>`).join('')||'<div class="empty">لینک در انتظاری وجود ندارد.</div>'}</div>`;
+}
+function linkFor(t){return BASE+'?t='+encodeURIComponent(t);}
+function genLinks(){const h=$('#gen');if(!h)return;h.innerHTML=GEN.map((x,i)=>`<div class="item"><div class="n">${esc(x.guestLabel)} <span class="tag">${esc(x.ticketNo)}</span></div><a class="url" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a><div class="acts"><button class="btn sm" onclick="copyText(GEN[${i}].url,'لینک کپی شد')">کپی لینک</button></div></div>`).join('');}
+async function makeTickets(){
+  const l=$('#names').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!l.length){toast('نام حداقل یک مهمان را بنویسید',1);return;}
+  try{const r=await call('createTickets',ADMIN,l);GEN=r.map(x=>({...x,url:linkFor(x.token)})).concat(GEN);await reload(true);toast('لینک‌ها ساخته شد');}catch(e){toast(errText(e),1);}
+}
+function vDoor(){return `<div class="card"><h2>کنترل ورود</h2><p class="sub">QR بلیت را اسکن کنید یا کد را دستی وارد کنید.</p><button class="btn" onclick="scanner()">باز کردن دوربین</button><div id="reader"></div>
+  <label for="scanToken">کد بلیت یا لینک QR</label><input id="scanToken" placeholder="کد را اینجا وارد کنید"><button class="btn ghost" onclick="manualCheck()">بررسی و ثبت ورود</button><div id="scanResult"></div></div>`;}
+function tokenFrom(v){const s=String(v||'').trim(),m=s.match(/[?&]t=([^&#]+)/i);if(m){try{return decodeURIComponent(m[1]);}catch(e){return m[1];}}return s.replace(/\s+/g,'');}
+async function manualCheck(){
+  const t=tokenFrom($('#scanToken').value),h=$('#scanResult');if(!t){h.innerHTML=notice('کد بلیت را وارد کنید.');return;}
+  try{const r=await call('checkIn',ADMIN,t);h.innerHTML=notice(r.message+(r.guest?' — '+r.guest:'')+(r.drink?' — '+r.drink:''),r.ok);if(r.ok)$('#scanToken').value='';}catch(e){h.innerHTML=notice(errText(e));}
+}
+const SRC=['https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js','https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js'];
+function loadScanner(i){if(window.Html5Qrcode){startScanner();return;}if(i>=SRC.length){toast('اسکنر بارگذاری نشد؛ ورود دستی را بزنید',1);return;}const s=document.createElement('script');s.src=SRC[i];s.onload=startScanner;s.onerror=()=>loadScanner(i+1);document.head.appendChild(s);}
+function scanner(){$('#reader').innerHTML='<div id="qr-reader" style="width:100%;margin-top:12px"></div><button class="btn ghost" onclick="stopScanner()">بستن دوربین</button>';loadScanner(0);}
+function startScanner(){if(!$('#qr-reader'))return;qrScanner=new Html5Qrcode('qr-reader');qrScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},async tx=>{$('#scanToken').value=tokenFrom(tx);await stopScanner();manualCheck();},()=>{}).catch(()=>toast('دوربین باز نشد؛ از دوربین خود گوشی یا ورود دستی استفاده کنید',1));}
+async function stopScanner(){if(qrScanner){try{await qrScanner.stop();await qrScanner.clear();}catch(e){}qrScanner=null;}const h=$('#reader');if(h)h.innerHTML='';}
+function vGuests(){return `<div class="card"><h2>مهمانان</h2><input id="q" placeholder="جستجوی نام یا شماره بلیت" value="${esc(QUERY)}" oninput="QUERY=this.value;listGuests()" style="margin-top:10px">
+  <div class="chips" style="margin-top:10px">${[['all','همه'],['REGISTERED','ثبت‌نام‌شده'],['CHECKED_IN','واردشده'],['ISSUED','در انتظار']].map(f=>`<button class="chip ${FILTER===f[0]?'on':''}" onclick="FILTER='${f[0]}';tabView()">${f[1]}</button>`).join('')}</div><div id="glist"></div></div>
+  <div class="acts"><button class="btn ghost" onclick="reload(true)">به‌روزرسانی</button><button class="btn ghost" onclick="downloadCsv()">خروجی Excel</button></div>`;}
+function listGuests(){
+  const h=$('#glist');if(!h)return;const q=QUERY.trim().toLowerCase();
+  const L=D.guests.filter(g=>(FILTER==='all'||g.status===FILTER)&&(!q||(g.guestLabel+g.fullName+g.ticketNo).toLowerCase().includes(q)));
+  h.innerHTML=L.map(g=>`<div class="item"><div class="n">${esc(g.fullName||g.guestLabel||'بدون نام')} ${statusTag(g.status)}</div><div class="m">${esc(g.ticketNo)}${g.drink?' • '+esc(g.drink):''}${g.birthDate?' • تولد '+esc(g.birthDate):''}</div><div class="acts"><button class="btn danger sm" onclick="removeGuest('${esc(g.token)}')">${g.status==='ISSUED'?'ابطال لینک':'ابطال بلیت'}</button></div></div>`).join('')||'<div class="empty">موردی پیدا نشد.</div>';
+}
+async function removeGuest(t){if(!confirm('این بلیت باطل شود؟'))return;try{toast(await call('deleteGuest',ADMIN,t));GEN=GEN.filter(x=>x.token!==t);await reload(true);}catch(e){toast(errText(e),1);}}
+async function downloadCsv(){try{const b=await call('exportCsv',ADMIN),a=document.createElement('a');a.href='data:text/csv;base64,'+b;a.download='prog-cafe-rock-night-guests.csv';document.body.appendChild(a);a.click();a.remove();}catch(e){toast(errText(e),1);}}
+function logout(){ADMIN='';D=null;GEN=[];root.classList.remove('wide');renderAdminLogin();}
+
+/* ───── صفحه QR بلیت (پذیرش) ───── */
+function renderScan(){
+  let s='';try{s=sessionStorage.getItem('pc_pin')||'';}catch(e){}
+  app.innerHTML=`<div class="hello"><span class="rock">ROCK NIGHT</span><p>کنترل ورود PROG CAFE</p></div><div class="card"><h2>ثبت ورود این بلیت</h2><div class="token">${esc(TOKEN)}</div><label for="pin">رمز مدیریت (ویژه پذیرش)</label><input id="pin" type="password" value="${esc(s)}" placeholder="رمز عبور"><button class="btn" id="sb" onclick="scanCheckIn()">ثبت ورود</button><div id="result"></div><button class="link" onclick="window.open(BASE+'?mode=admin','_top')">رفتن به پنل مدیریت</button></div>`;
+}
+async function scanCheckIn(){
+  const pin=$('#pin').value,res=$('#result'),b=$('#sb');if(!pin){res.innerHTML=notice('رمز مدیریت را وارد کنید.');return;}
+  b.disabled=true;
+  try{const r=await call('checkIn',pin,TOKEN);try{sessionStorage.setItem('pc_pin',pin);}catch(e){}res.innerHTML=notice(r.message+(r.guest?' — '+r.guest:'')+(r.drink?' — '+r.drink:''),r.ok);}catch(e){res.innerHTML=notice(errText(e));}
+  b.disabled=false;
+}
+if(MODE==='admin')renderAdminLogin();else if(MODE==='scan')renderScan();else if(TOKEN)renderGuest();else app.innerHTML=notice('لینک دعوت معتبر نیست.');
+</script>
+</body>
+</html>
