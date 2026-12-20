@@ -78,10 +78,12 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{border-color:var
 @media(max-width:380px){.stats{grid-template-columns:1fr 1fr}.drinks{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff;color:#000}body:before,.dock,.nav,.btn,.link,.mark{display:none!important}.ticket{border-color:#000;background:#fff}.rock,.t-name,.t-no{color:#000;text-shadow:none}}
+.credit{margin-top:26px;text-align:center;color:var(--mut);font-size:11px}.credit b{color:var(--gold2);font-weight:600;letter-spacing:.14em}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(10,6,8,.97);overflow:auto;padding:20px;text-align:center}.modal>div{max-width:420px;margin:auto}.modal img{width:100%;border-radius:12px;margin:10px 0}.modal a.btn{text-decoration:none;text-align:center;line-height:28px}
 </style>
 </head>
 <body>
-<main class="wrap" id="root"><div class="mark">PROG CAFE</div><div id="app"><div class="empty">در حال آماده‌سازی...</div></div></main>
+<main class="wrap" id="root"><div class="mark">PROG CAFE</div><div id="app"><div class="empty">در حال آماده‌سازی...</div></div><footer class="credit">برگزاری رویداد و طراحی: <b>SPACE STUDIO</b></footer></main>
 <script>
 // آدرس وب‌اپ Apps Script (همان آدرس /exec) — فقط اگر Deployment جدید ساختید این خط را عوض کنید
 const API='https://script.google.com/macros/s/AKfycbzJyTZaxpGPonVtIZrW3TeJ3tW0VeUduIXUNrz3ft1KWRvxaYZmRiExIlP676PE108-3w/exec';
@@ -90,7 +92,7 @@ const MODE=_q.get('mode')==='admin'?'admin':_q.get('mode')==='scan'?'scan':'gues
 const TOKEN=(_q.get('t')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,100);
 const DRINKS={"قهوه": ["اسپرسو", "امریکانو", "لاته", "کاپوچینو", "آفوگاتو", "موکا", "ماکیاتو", "کورداتو"], "نوشیدنی گرم": ["هات چاکلت", "پینک چاکلت", "وایت چاکلت", "کرک", "ماسلا", "شیر عسل", "ماچالاته"], "شیک و اسموتی": ["شیک وانیل", "شیک شکلات", "شیک توت فرنگی", "شیک بیسکوییت مادر", "شیک پروتئین", "اسموتی انبه", "اسموتی ترش", "اسموتی هندوانه"], "چای و دمنوش": ["چای سیاه", "چای ترش", "دمنوش گلنار", "دمنوش بهارنارنج", "دمنوش زنجبیل"], "سرد و اختصاصی": ["موهیتو", "رد موهیتو", "بلو پراگ", "رد پراگ", "گرین پراگ"]};
 const app=document.getElementById('app'),root=document.getElementById('root'),$=s=>document.querySelector(s);
-let ADMIN='',D=null,TAB='home',FILTER='all',QUERY='',GEN=[],qrScanner=null,G={name:'',birth:'',drink:'',cat:''};
+let ADMIN='',D=null,TAB='home',FILTER='all',QUERY='',GEN=[],qrScanner=null,G={name:'',phone:'',birth:'',drink:'',cat:''};
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
 async function call(fn,...args){
   let r,j;
@@ -123,16 +125,23 @@ async function renderGuest(){
   app.innerHTML=`<div class="hello"><span class="rock">ROCK NIGHT</span><h1>${label?esc(label)+' عزیز،':'مهمان گرامی،'}<br>این شب به حضور شما نیاز دارد</h1><p>دعوت اختصاصی شما به شب موسیقی راک و متال در PROG CAFE. با دو قدم کوتاه، بلیت شخصی شما صادر می‌شود.</p></div><div id="stage"></div>`;
   stepInfo();
 }
+const MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const pd=v=>String(v).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function bsel(id,ph,o,v){return `<select id="${id}" aria-label="${ph}"><option value="">${ph}</option>${o.map(x=>`<option value="${x[0]}" ${String(x[0])===String(v)?'selected':''}>${x[1]}</option>`).join('')}</select>`;}
 function stepInfo(){
+  const p=(G.birth||'').split('/'),days=Array.from({length:31},(_,i)=>[i+1,pd(i+1)]),mons=MONTHS.map((m,i)=>[i+1,m]),yrs=Array.from({length:86},(_,i)=>[1405-i,pd(1405-i)]);
   $('#stage').innerHTML=`<div class="card"><h2>اطلاعات شما</h2><p class="sub">برای صدور بلیتی که فقط به نام شماست.</p>
   <label for="name">نام و نام خانوادگی</label><input id="name" autocomplete="name" maxlength="100" value="${esc(G.name)}" placeholder="مثلاً: سارا محمدی">
-  <label for="birth">تاریخ تولد</label><input id="birth" type="date" value="${esc(G.birth)}">
+  <label for="phone">شماره موبایل</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" value="${esc(G.phone)}" placeholder="09123456789">
+  <label>تاریخ تولد (شمسی)</label><div style="display:grid;grid-template-columns:1fr 1.4fr 1.2fr;gap:8px">${bsel('bd','روز',days,p[2]&&+p[2])}${bsel('bm','ماه',mons,p[1]&&+p[1])}${bsel('by','سال',yrs,p[0]&&+p[0])}</div>
   <button class="btn" onclick="toDrink()">ادامه و انتخاب نوشیدنی</button><div id="result"></div></div>`;
 }
 function toDrink(){
-  const n=$('#name').value.trim(),b=$('#birth').value;
-  if(!n||!b){$('#result').innerHTML=notice('نام و تاریخ تولد را وارد کنید.');return;}
-  G.name=n;G.birth=b;stepDrink();window.scrollTo({top:0,behavior:'smooth'});
+  const n=$('#name').value.trim(),ph=$('#phone').value.trim(),d=$('#bd').value,m=$('#bm').value,y=$('#by').value,r=$('#result');
+  if(!n||!ph||!d||!m||!y){r.innerHTML=notice('نام، شماره موبایل و تاریخ تولد را کامل وارد کنید.');return;}
+  if(+d>(+m<=6?31:30)){r.innerHTML=notice('این روز در ماه انتخاب‌شده وجود ندارد.');return;}
+  if(!/^\+?[0-9۰-۹٠-٩\s\-()]{10,20}$/.test(ph)){r.innerHTML=notice('شماره موبایل معتبر نیست. مثال: 09123456789');return;}
+  G.name=n;G.phone=ph;G.birth=y+'/'+String(m).padStart(2,'0')+'/'+String(d).padStart(2,'0');stepDrink();window.scrollTo({top:0,behavior:'smooth'});
 }
 function stepDrink(){
   const cats=Object.keys(DRINKS);if(!G.cat)G.cat=cats[0];
@@ -151,17 +160,37 @@ function pickCat(c){G.cat=c;paintDrinks();}
 function pickDrink(d){G.drink=d;paintDrinks();}
 async function submitGuest(){
   const btn=$('#go'),res=$('#result');btn.disabled=true;btn.textContent='در حال صدور بلیت...';
-  try{renderTicket(await call('registerGuest',TOKEN,G.name,G.birth,G.drink));window.scrollTo({top:0});}
+  try{renderTicket(await call('registerGuest',TOKEN,G.name,G.birth,G.drink,G.phone));window.scrollTo({top:0});}
   catch(e){if(e.net||/قبلاً ثبت‌نام/.test(errText(e))){try{const t=await call('getGuestTicket',TOKEN);if(t&&!t.error&&!t.pending){renderTicket(t);return;}}catch(_){}}res.innerHTML=notice(errText(e));btn.disabled=false;btn.textContent='صدور بلیت من';}
 }
+let QRL=null,T=null;
+function loadQrLib(){if(QRL)return QRL;QRL=new Promise(res=>{if(window.qrcode)return res(true);const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';e.onload=()=>res(!!window.qrcode);e.onerror=()=>res(false);document.head.appendChild(e);});return QRL;}
+function qrCanvas(text,px){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=4,c=document.createElement('canvas');c.width=c.height=(n+2*m)*px;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*px,(r+m)*px,px,px);return c;}
 function renderTicket(r){
-  const qu=BASE+'?mode=scan&t='+encodeURIComponent(r.token);
+  const qu=BASE+'?mode=scan&t='+encodeURIComponent(r.token);T={r,qu};
+  const src=window.qrcode?qrCanvas(qu,8).toDataURL('image/png'):'https://api.qrserver.com/v1/create-qr-code/?size=320x320&data='+encodeURIComponent(qu);
   app.innerHTML=`<div class="ticket"><div class="t-head"><span class="rock">ROCK NIGHT</span><div class="t-brand">PROG CAFE</div><div class="t-name">${esc(r.guestName)}</div><div class="t-vip">مهمان ویژه شب راک</div></div><div class="perf"></div>
-  <div class="t-body"><img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(qu)}" data-u="${esc(qu)}" onerror="qrFallback(this)" alt="QR بلیت">
+  <div class="t-body"><img class="qr" src="${src}" data-u="${esc(qu)}" onerror="qrFallback(this)" alt="QR بلیت">
   <div class="t-no">${esc(r.ticketNo)}</div><div class="t-drink">نوشیدنی شما: <b>${esc(r.drink)}</b></div>
-  <div class="token">${esc(r.token)}</div><p class="hint">هنگام ورود، QR یا کد بالا را به مسئول پذیرش نشان دهید. از این صفحه اسکرین‌شات بگیرید تا همیشه همراه شما باشد. هر بلیت فقط یک‌بار قابل استفاده است.</p></div></div>
+  <div class="token">${esc(r.token)}</div><p class="hint" style="color:var(--gold2);font-size:13px">این QR را حتماً ذخیره کنید یا از این صفحه اسکرین‌شات بگیرید؛ هنگام ورود به آن نیاز دارید. هر بلیت فقط یک‌بار قابل استفاده است.</p></div></div>
+  <button class="btn" onclick="saveTicket()">ذخیره بلیت در گالری</button>
   <div class="row2"><button class="btn ghost" onclick="copyText('${esc(r.token)}','کد ورود کپی شد')">کپی کد ورود</button><button class="btn ghost" onclick="window.print()">چاپ بلیت</button></div>
   <p class="hint" style="text-align:center">منتظر دیدار شما در PROG CAFE هستیم.</p>`;
+}
+async function saveTicket(){
+  const {r,qu}=T;try{await Promise.all([document.fonts.load('800 56px Vazirmatn'),document.fonts.load('700 56px "Cormorant Garamond"')]);}catch(e){}
+  if(!await loadQrLib()){toast('از این صفحه اسکرین‌شات بگیرید',1);return;}
+  const W=1080,H=1560,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#120b0e';x.fillRect(0,0,W,H);x.strokeStyle='#c8a45a';x.lineWidth=4;x.strokeRect(40,40,W-80,H-80);x.textAlign='center';x.direction='rtl';
+  const t=(txt,font,col,y)=>{x.font=font;x.fillStyle=col;x.fillText(txt,W/2,y);},F='Vazirmatn,Tahoma,sans-serif',G2='"Cormorant Garamond",serif';
+  t('ROCK NIGHT','700 120px '+G2,'#ecd7a0',230);t('PROG CAFE','500 34px '+F,'#a89a90',292);t(r.guestName,'800 64px '+F,'#ecd7a0',420);
+  x.fillStyle='#fff';x.fillRect(240,480,600,600);x.imageSmoothingEnabled=false;x.drawImage(qrCanvas(qu,10),250,490,580,580);
+  t(r.ticketNo,'700 56px '+G2,'#ecd7a0',1190);t('نوشیدنی شما: '+r.drink,'500 38px '+F,'#efe6d8',1270);
+  t('این تصویر را هنگام ورود به پذیرش نشان دهید','500 30px '+F,'#a89a90',1360);t('PROG CAFE × SPACE STUDIO','600 28px '+G2,'#a89a90',1470);
+  const blob=await new Promise(z=>c.toBlob(z,'image/png')),f=new File([blob],'ROCKNIGHT-'+r.ticketNo+'.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'بلیت ROCK NIGHT'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  const u=URL.createObjectURL(blob),m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div><p>برای ذخیره در گالری، انگشت را روی تصویر نگه دارید و «ذخیره تصویر» را بزنید.</p><img src="${u}" alt="بلیت"><a class="btn" href="${u}" download="${esc(f.name)}">دانلود تصویر</a><button class="btn ghost" onclick="this.closest('.modal').remove()">بستن</button></div>`;document.body.appendChild(m);
 }
 function qrFallback(i){i.onerror=null;i.src='https://quickchart.io/qr?size=320&margin=2&text='+encodeURIComponent(i.getAttribute('data-u')||'');}
 async function showExisting(){
@@ -219,8 +248,8 @@ function vGuests(){return `<div class="card"><h2>مهمانان</h2><input id="q
   <div class="acts"><button class="btn ghost" onclick="reload(true)">به‌روزرسانی</button><button class="btn ghost" onclick="downloadCsv()">خروجی Excel</button></div>`;}
 function listGuests(){
   const h=$('#glist');if(!h)return;const q=QUERY.trim().toLowerCase();
-  const L=D.guests.filter(g=>(FILTER==='all'||g.status===FILTER)&&(!q||(g.guestLabel+g.fullName+g.ticketNo).toLowerCase().includes(q)));
-  h.innerHTML=L.map(g=>`<div class="item"><div class="n">${esc(g.fullName||g.guestLabel||'بدون نام')} ${statusTag(g.status)}</div><div class="m">${esc(g.ticketNo)}${g.drink?' • '+esc(g.drink):''}${g.birthDate?' • تولد '+esc(g.birthDate):''}</div><div class="acts"><button class="btn danger sm" onclick="removeGuest('${esc(g.token)}')">${g.status==='ISSUED'?'ابطال لینک':'ابطال بلیت'}</button></div></div>`).join('')||'<div class="empty">موردی پیدا نشد.</div>';
+  const L=D.guests.filter(g=>(FILTER==='all'||g.status===FILTER)&&(!q||(g.guestLabel+g.fullName+g.ticketNo+g.phone).toLowerCase().includes(q)));
+  h.innerHTML=L.map(g=>`<div class="item"><div class="n">${esc(g.fullName||g.guestLabel||'بدون نام')} ${statusTag(g.status)}</div><div class="m">${esc(g.ticketNo)}${g.drink?' • '+esc(g.drink):''}${g.birthDate?' • تولد '+esc(pd(g.birthDate)):''}${g.phone?'<br><span dir="ltr">'+esc(g.phone)+'</span>':''}</div><div class="acts"><button class="btn danger sm" onclick="removeGuest('${esc(g.token)}')">${g.status==='ISSUED'?'ابطال لینک':'ابطال بلیت'}</button></div></div>`).join('')||'<div class="empty">موردی پیدا نشد.</div>';
 }
 async function removeGuest(t){if(!confirm('این بلیت باطل شود؟'))return;try{toast(await call('deleteGuest',ADMIN,t));GEN=GEN.filter(x=>x.token!==t);await reload(true);}catch(e){toast(errText(e),1);}}
 async function downloadCsv(){try{const b=await call('exportCsv',ADMIN),a=document.createElement('a');a.href='data:text/csv;base64,'+b;a.download='prog-cafe-rock-night-guests.csv';document.body.appendChild(a);a.click();a.remove();}catch(e){toast(errText(e),1);}}
@@ -237,6 +266,7 @@ async function scanCheckIn(){
   try{const r=await call('checkIn',pin,TOKEN);try{sessionStorage.setItem('pc_pin',pin);}catch(e){}res.innerHTML=notice(r.message+(r.guest?' — '+r.guest:'')+(r.drink?' — '+r.drink:''),r.ok);}catch(e){res.innerHTML=notice(errText(e));}
   b.disabled=false;
 }
+if(MODE==='guest'&&TOKEN)loadQrLib();
 if(MODE==='admin')renderAdminLogin();else if(MODE==='scan')renderScan();else if(TOKEN)renderGuest();else app.innerHTML=notice('لینک دعوت معتبر نیست.');
 </script>
 </body>
